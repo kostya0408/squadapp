@@ -1,0 +1,76 @@
+<section id="page-home" class="page-section active">
+        <div class="min-h-[calc(100vh-5rem)] flex flex-col justify-between pt-10 sm:pt-16">
+            <!-- Верхній та центральний блок із заголовком, таймером і кнопками -->
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center">
+                <h1 class="font-display font-extrabold text-3xl sm:text-5xl md:text-[54px] leading-tight tracking-tight text-[#111111]">
+                    Наступна зустріч Stack Squad через:
+                </h1>
+
+                <p class="mt-4 max-w-xl mx-auto text-sm sm:text-base text-[#444444] leading-relaxed font-normal">
+                    Ми проводимо онлайн-зустрічі та вебінари для студентів, вайбкордерів, дизайнерів та фрілансерів. Долучайтеся до обговорення актуальних питань із розробки сайтів, додатків, ігор та впровадженні ШІ у  роботі  розробників софту.
+                </p>
+
+                <!-- Інтерактивний живий таймер зворотного відліку -->
+                <div class="mt-10 sm:mt-12 flex items-start justify-center gap-2 sm:gap-5 md:gap-7 select-none" aria-label="Таймер зворотного відліку">
+                    <!-- ДНІВ -->
+                    <div class="flex flex-col items-center">
+                        <span id="timer-days" class="font-display font-extrabold text-4xl sm:text-6xl md:text-[64px] leading-none tabular-nums text-[#111111]">38</span>
+                        <span class="mt-2.5 text-[10px] sm:text-xs font-semibold tracking-[0.2em] uppercase text-[#555555]">ДНІВ</span>
+                    </div>
+
+                    <span class="font-display font-extrabold text-3xl sm:text-5xl md:text-[56px] leading-none text-[#111111] pt-0.5">:</span>
+
+                    <!-- ГОДИН -->
+                    <div class="flex flex-col items-center">
+                        <span id="timer-hours" class="font-display font-extrabold text-4xl sm:text-6xl md:text-[64px] leading-none tabular-nums text-[#111111]">12</span>
+                        <span class="mt-2.5 text-[10px] sm:text-xs font-semibold tracking-[0.2em] uppercase text-[#555555]">ГОДИН</span>
+                    </div>
+
+                    <span class="font-display font-extrabold text-3xl sm:text-5xl md:text-[56px] leading-none text-[#111111] pt-0.5">:</span>
+
+                    <!-- ХВИЛИН -->
+                    <div class="flex flex-col items-center">
+                        <span id="timer-minutes" class="font-display font-extrabold text-4xl sm:text-6xl md:text-[64px] leading-none tabular-nums text-[#111111]">31</span>
+                        <span class="mt-2.5 text-[10px] sm:text-xs font-semibold tracking-[0.2em] uppercase text-[#555555]">ХВИЛИН</span>
+                    </div>
+
+                    <span class="font-display font-extrabold text-3xl sm:text-5xl md:text-[56px] leading-none text-[#111111] pt-0.5">:</span>
+
+                    <!-- СЕКУНД -->
+                    <div class="flex flex-col items-center">
+                        <span id="timer-seconds" class="font-display font-extrabold text-4xl sm:text-6xl md:text-[64px] leading-none tabular-nums text-[#111111]">24</span>
+                        <span class="mt-2.5 text-[10px] sm:text-xs font-semibold tracking-[0.2em] uppercase text-[#555555]">СЕКУНД</span>
+                    </div>
+                </div>
+
+                <!-- Дві фірмові Pill-кнопки з макета -->
+                <div class="mt-10 sm:mt-11 flex flex-wrap items-center justify-center gap-4">
+                    <button onclick="openRegisterModal('Stack Squad Meetup #25')" class="btn-pill-solid px-9 py-3.5 text-sm sm:text-base font-semibold min-w-[168px]">
+                        Записатися
+                    </button>
+                    <button onclick="location.href='events.html'" class="btn-pill-outline px-9 py-3.5 text-sm sm:text-base font-semibold min-w-[168px]">
+                        Новини
+                    </button>
+                </div>
+            </div>
+
+            <!-- Нижня монохромна панорамна фотографія усміхненої команди людей -->
+            <div class="mt-10 sm:mt-14 w-full max-w-7xl mx-auto px-2 sm:px-6 overflow-hidden">
+                <div class="relative rounded-t-3xl overflow-hidden hero-team-strip">
+                    <div class="w-full overflow-hidden">
+
+
+                        <!-- Панорамна групова фотографія команди у чорно-білому стилі -->
+                        <img
+                                src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1800&q=85"
+                                alt="Усміхнена команда учасників IT-спільноти Stack Squad"
+                                onerror="this.src='https://placehold.co/1600x480/EAEAEA/111111?text=Stack+Squad+Community'"
+                                class="w-full h-64 sm:h-80 md:h-[420px] object-cover object-top grayscale"
+                        />
+                    </div>
+                    <!-- Легкий градієнтний перехід зверху для органічного вписування в #EAEAEA -->
+                    <div class="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-[#EAEAEA] to-transparent pointer-events-none"></div>
+                </div>
+            </div>
+        </div>
+    </section>

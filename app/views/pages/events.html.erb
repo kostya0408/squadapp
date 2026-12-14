@@ -1,0 +1,64 @@
+<section id="page-events" class="page-section py-12 sm:py-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+                <div>
+            <span class="inline-block px-3.5 py-1 rounded-full border border-[#111111] text-xs font-semibold uppercase tracking-wider mb-4">
+              Розклад і новини
+            </span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-5xl tracking-tight">
+                        Наші події
+                    </h2>
+                </div>
+
+                <!-- Фільтри подій -->
+                <div class="flex flex-wrap gap-2" role="group" aria-label="Фільтр подій">
+                    <button onclick="filterEvents('all', this)" class="event-filter-btn btn-pill-solid px-5 py-2 text-xs sm:text-sm font-semibold">
+                        Усі події
+                    </button>
+                    <button onclick="filterEvents('upcoming', this)" class="event-filter-btn btn-pill-outline px-5 py-2 text-xs sm:text-sm font-semibold">
+                        Майбутні
+                    </button>
+                    <button onclick="filterEvents('past', this)" class="event-filter-btn btn-pill-outline px-5 py-2 text-xs sm:text-sm font-semibold">
+                        Минулі
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- Список подій -->
+            <div id="events-list" class="mt-10 space-y-5" >
+               <% @calls.each do |c| %>
+                <div data-status="<%= c.starts_at.past? ? "past" : "future" %>" class="event-item squad-card p-6 sm:p-8 bg-[#D3D3D3] flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center gap-6">
+                        <div class="w-24 h-24 rounded-2xl bg-[#111111] text-white flex flex-col items-center justify-center shrink-0">
+                            <span class="font-display font-extrabold text-2xl sm:text-3xl tabular-nums"><%= c.starts_at.day %></span>
+                            <span class="text-xs uppercase tracking-widest mt-0.5"><%= c.starts_at.month %></span>
+                        </div>
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2.5 text-xs font-semibold uppercase tracking-wider text-[#555555]">
+                                <span class="px-2.5 py-0.5 rounded-full border border-[#111111] text-[#111111]"><%= c.call_type %></span>
+                                <span><%= "#{c.starts_at.hour.to_s.rjust(2,"0")}:#{c.starts_at.min.to_s.rjust(2,"0")}" %></span>
+                            </div>
+                            <h3 class="mt-2 font-display font-extrabold text-xl sm:text-2xl">
+                                <%= c.name %>
+                            </h3>
+                            <p class="mt-2 text-sm text-[#444444] max-w-2xl">
+                               <%= c.detail %>
+                            </p>
+                            <div class="event-report-text hidden">
+                               <%= c.summary %>
+                             
+                            </div>
+                        </div>
+                    </div>
+                    <div class="shrink-0">
+                        <button type="button" onclick="openA4FromCard(this)" class="w-full sm:w-auto btn-pill-outline px-8 py-3 text-sm font-semibold">
+                            Підсумки
+                        </button>
+                    </div>
+                </div>
+
+               <% end %>
+            </div>
+        </div>
+    </section>

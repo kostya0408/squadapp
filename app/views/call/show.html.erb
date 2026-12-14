@@ -1,0 +1,46 @@
+
+<h1><%= @call.name %></h1>
+<div><%= "id: #{@call.id}" %></div>
+<div><%= "detail: #{@call.detail}" %></div>
+<div><%= "type: #{@call.call_type}" %></div>
+<div><%= "summary: #{@call.summary}" %></div>
+<div><%= "link: #{@call.link}" %></div>
+<div><%= "starts_at: #{@call.starts_at}" %></div>
+<div><%= "created_at: #{@call.created_at}" %></div>
+<div><%= "updated_at: #{@call.updated_at}" %></div>
+<ul>
+<% @call.attendances.each do |a| %>
+    <li><%= "#{a.name}, #{a.email}" %></li>
+<% end %>
+</ul>
+
+<%= form_with model: @call, url: call_item_path(@call.id) do |form| %>
+    <div>
+        <%= form.label :name %><br>
+        <%= form.text_field :name %>
+    </div>
+    <div>
+        <%= form.label :detail %><br>
+        <%= form.text_field :detail %>
+    </div>  
+    <div>
+        <%= form.label :call_type %><br>
+        <%= form.text_field :call_type %>
+    </div>  
+    <div>
+        <%= form.label :summary %><br>
+        <%= form.text_field :summary %>
+    </div>   
+    <div>
+        <%= form.label :link %><br>
+        <%= form.text_field :link %>
+    </div>    
+    <div>
+        <%= form.label :starts_at %><br>
+        <%= form.datetime_field :starts_at %>
+    </div>     
+    <%= form.submit "Update" %>
+    
+<% end %>
+<%= button_to "Delete", call_item_path(@call.id), method: :delete %>
+<%= button_to "<", call_index_path, method: :get %>

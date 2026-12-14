@@ -1,0 +1,60 @@
+<!-- ==================== ФІКСОВАНИЙ ХЕДЕР ==================== -->
+<header class="fixed top-0 left-0 right-0 z-40 bg-[#EAEAEA]/90 backdrop-blur-md border-b border-[#111111]/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16 sm:h-20">
+            <!-- Логотип -->
+            <button onclick="location.href='<%= root_path %>'" class="flex items-center gap-2.5 text-left group focus:outline-none">
+                <%= image_tag "logo.png", alt: "Stack Squad Logo", class: "w-9 h-9 rounded-full object-cover group-hover:scale-105 transition-transform"%>
+                <span class="font-display font-extrabold text-lg sm:text-xl tracking-tight text-[#111111]">
+            Stack Squad
+          </span>
+            </button>
+
+            <!-- Десктопна навігація -->
+            <nav class="hidden lg:flex items-center gap-1 text-sm font-medium" aria-label="Головна навігація">
+                <button data-nav="home" onclick="location.href='<%= root_path %>'" class="nav-link">Головна</button>
+                <button data-nav="about" onclick="location.href='<%= about_path %>'" class="nav-link ">Про нас</button>
+                <button data-nav="projects" onclick="location.href='<%= projects_path %>'" class="nav-link active">Проекти</button>
+                <button data-nav="events" onclick="location.href='<%= events_path %>'" class="nav-link">Події</button>
+
+                <button data-nav="gallery" onclick="location.href='<%= gallery_path %>'" class="nav-link">Галерея</button>
+                <button data-nav="patreon" onclick="location.href='<%= patreon_path %>'" class="nav-link">Patreon</button>
+                <button data-nav="contacts" onclick="location.href='<%= contacts_path %>'" class="nav-link">Контакти</button>
+            </nav>
+
+            <!-- Кнопка швидкої дії + Мобільне меню -->
+            <div class="flex items-center gap-2.5">
+                <button onclick="openRegisterModal('Stack Squad Meetup #25')" class="hidden sm:inline-flex btn-pill-solid px-5 py-2 text-xs sm:text-sm font-semibold">
+                    Записатися
+                </button>
+                <button id="mobileMenuBtn" onclick="toggleMobileMenu()" aria-label="Відкрити меню" class="lg:hidden p-2.5 rounded-full border border-[#111111] text-[#111111] hover:bg-[#111111] hover:text-white transition-colors">
+                    <svg id="menuIconOpen" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                    <svg id="menuIconClose" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Мобільне випадаюче меню -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-[#EFEFEF] border-b border-[#111111] px-4 pt-3 pb-6 space-y-2 shadow-xl">
+        <div class="grid grid-cols-2 gap-2 text-sm font-medium">
+            <button data-nav="home" onclick="location.href='<%= root_path %>'" class="nav-link  text-center py-2.5">Головна</button>
+            <button data-nav="about" onclick="location.href='<%= about_path %>'" class="nav-link text-center py-2.5">Про нас</button>
+            <button data-nav="projects" onclick="location.href='<%= projects_path %>'" class="nav-link active text-center py-2.5">Проекти</button>
+            <button data-nav="events" onclick="location.href='<%= events_path %>'" class="nav-link text-center py-2.5">Події</button>
+            
+            <button data-nav="gallery" onclick="location.href='<%= gallery_path %>'" class="nav-link text-center py-2.5">Галерея</button>
+            <button data-nav="patreon" onclick="location.href='<%= patreon_path %>'" class="nav-link text-center py-2.5">Patreon</button>
+            <button data-nav="contacts" onclick="location.href='<%= contacts_path %>'" class="nav-link text-center py-2.5">Контакти</button>
+        </div>
+        <div class="pt-2">
+            <button onclick="openRegisterModal('Stack Squad Meetup #25')" class="w-full btn-pill-solid py-3 text-sm font-semibold">
+                Записатися на зустріч
+            </button>
+        </div>
+    </div>
+</header>

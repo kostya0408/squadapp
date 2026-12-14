@@ -1,0 +1,28 @@
+<%= form_with model: @call, url: call_index_path do |form| %>
+    <div>
+        <%= form.label :name %><br>
+        <%= form.text_field :name %>
+    </div>
+    <div>
+        <%= form.label :detail %><br>
+        <%= form.text_field :detail %>
+    </div>  
+    <div>
+        <%= form.label :call_type %><br>
+        <%= form.text_field :call_type %>
+    </div>  
+    <div>
+        <%= form.label :summary %><br>
+        <%= form.text_field :summary %>
+    </div>   
+    <div>
+        <%= form.label :link %><br>
+        <%= form.text_field :link %>
+    </div>    
+    <div>
+        <%= form.label :starts_at %><br>
+        <%= form.datetime_field :starts_at %>
+    </div>     
+    <%= form.submit "Create" %>
+    
+<% end %>

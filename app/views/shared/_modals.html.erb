@@ -1,0 +1,77 @@
+<!-- ==================== МОДАЛЬНЕ ВІКНО РЕЄСТРАЦІЇ ==================== -->
+<div id="registerModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#111111]/60 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="bg-[#EFEFEF] border border-[#111111] rounded-3xl max-w-md w-full p-7 sm:p-8 shadow-2xl relative animate-[fadeSlideIn_0.25s_ease_forwards]">
+        <button onclick="closeRegisterModal()" aria-label="Закрити вікно" class="absolute top-5 right-5 w-9 h-9 rounded-full border border-[#111111] flex items-center justify-center text-[#111111] hover:bg-[#111111] hover:text-white transition-colors">
+            ✕
+        </button>
+
+        <span class="inline-block px-3 py-1 rounded-full bg-[#111111] text-white text-[11px] font-bold uppercase tracking-wider">
+        Реєстрація учасника
+      </span>
+        <h3 id="modalTitle" class="mt-3 font-display font-extrabold text-2xl text-[#111111]">
+            Stack Squad Meetup #25
+        </h3>
+        <p class="mt-1.5 text-sm text-[#444444]">
+            Заповніть коротку форму — ми надішлемо підтвердження та запрошення у календар.
+        </p>
+
+        <form onsubmit="handleRegisterSubmit(event)" class="mt-6 space-y-4">
+            <div>
+                <label for="reg-name" class="block text-xs font-bold uppercase tracking-wider mb-1.5">Ім’я та прізвище *</label>
+                <input id="reg-name" type="text" required placeholder="Олена Коваль" class="w-full px-4 py-2.5 rounded-xl bg-white border border-[#111111] text-sm focus:outline-none focus:ring-2 focus:ring-[#111111]" />
+            </div>
+            <div>
+                <label for="reg-contact" class="block text-xs font-bold uppercase tracking-wider mb-1.5">Email або Telegram *</label>
+                <input id="reg-contact" type="text" required placeholder="olena@dev.ua або @olena_dev" class="w-full px-4 py-2.5 rounded-xl bg-white border border-[#111111] text-sm focus:outline-none focus:ring-2 focus:ring-[#111111]" />
+            </div>
+
+
+            <div class="pt-2 flex gap-3">
+                <button type="submit" class="flex-1 btn-pill-solid py-3 text-sm font-semibold">
+                    Підтвердити запис
+                </button>
+                <button type="button" onclick="closeRegisterModal()" class="btn-pill-outline px-5 py-3 text-sm font-semibold">
+                    Скасувати
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- ==================== ЛАЙТБОКС ДЛЯ ГАЛЕРЕЇ ==================== -->
+<div id="lightboxModal" onclick="closeLightbox()" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#111111]/85 backdrop-blur-sm p-4">
+    <div onclick="event.stopPropagation()" class="max-w-4xl w-full bg-[#EFEFEF] border border-[#111111] rounded-3xl overflow-hidden shadow-2xl">
+        <div class="relative">
+            <img id="lightboxImg" src="" alt="Перегляд фото" class="w-full max-h-[75vh] object-cover bw-photo" />
+            <button onclick="closeLightbox()" aria-label="Закрити фото" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-[#111111] text-white flex items-center justify-center hover:scale-105 transition-transform">
+                ✕
+            </button>
+        </div>
+        <div class="p-4 sm:p-5 flex items-center justify-between gap-4">
+            <p id="lightboxCaption" class="font-display font-bold text-sm sm:text-base text-[#111111]"></p>
+            <button onclick="closeLightbox()" class="btn-pill-outline px-5 py-1.5 text-xs font-semibold shrink-0">Закрити</button>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== СПОЛОХУЮЧЕ ПОВІДОМЛЕННЯ (TOAST) ==================== -->
+<div id="toastBox" class="fixed bottom-5 right-5 z-50 hidden items-center gap-3 bg-[#111111] text-white px-5 py-3.5 rounded-full shadow-xl text-xs sm:text-sm font-medium border border-white/15">
+    <span class="w-2 h-2 rounded-full bg-white"></span>
+    <span id="toastText">Повідомлення</span>
+</div>
+
+<!-- ======================== МОДАЛЬНЕ ВІКНО =================================== -->
+<div id="a4Modal" onclick="if (event.target === this) closeA4()" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 p-4">
+    <div class="bg-white text-[#111111] w-full max-w-[650px] max-h-[90vh] md:aspect-[210/297] overflow-y-auto p-6 sm:p-10 shadow-2xl border border-[#111111] flex flex-col justify-between">
+        <div>
+            <div class="flex items-center justify-between border-b border-[#D4D4D4] pb-4 mb-6">
+                <span class="text-xs uppercase tracking-widest text-[#555555]">Stack Squad • Підсумки події</span>
+                <button type="button" onclick="closeA4()" class="w-8 h-8 rounded-full border border-[#111111] font-semibold">✕</button>
+            </div>
+            <div id="a4Text" class="text-sm sm:text-base leading-relaxed space-y-3"></div>
+        </div>
+        <div class="pt-6 mt-6 border-t border-[#E5E5E5] text-right">
+            <button type="button" onclick="closeA4()" class="btn-pill-solid px-6 py-2 text-xs font-semibold">Закрити</button>
+        </div>
+    </div>
+</div>

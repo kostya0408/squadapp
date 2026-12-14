@@ -1,0 +1,2 @@
+module PhotoCardHelper
+end

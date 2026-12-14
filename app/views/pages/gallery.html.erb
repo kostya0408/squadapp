@@ -1,0 +1,109 @@
+ <section id="page-gallery" class="page-section py-12 sm:py-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+                <div>
+            <span class="inline-block px-3.5 py-1 rounded-full border border-[#111111] text-xs font-semibold uppercase tracking-wider mb-4">
+              Монохромний архів
+            </span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-5xl tracking-tight">
+                        Галерея зустрічей
+                    </h2>
+                </div>
+
+                <!-- Фільтри галереї -->
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="filterGallery('all', this)" class="gallery-filter-btn btn-pill-solid px-5 py-2 text-xs sm:text-sm font-semibold">Усі фото</button>
+                    <button onclick="filterGallery('meetups', this)" class="gallery-filter-btn btn-pill-outline px-5 py-2 text-xs sm:text-sm font-semibold">Мітапи</button>
+                    <button onclick="filterGallery('hackathons', this)" class="gallery-filter-btn btn-pill-outline px-5 py-2 text-xs sm:text-sm font-semibold">Хакатони</button>
+                    <button onclick="filterGallery('workshops', this)" class="gallery-filter-btn btn-pill-outline px-5 py-2 text-xs sm:text-sm font-semibold">Воркшопи</button>
+                </div>
+            </div>
+
+            <!-- Адаптивна сітка фотографій -->
+            <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Фото 1 -->
+                <div data-gallery="meetups" onclick="openLightbox('https://images.unsplash.com/photo-1515187029135-18ee286d815b?auto=format&fit=crop&w=1200&q=85', 'Stack Squad Meetup #24 — Панельна дискусія про системний дизайн')" class="gallery-item squad-card bw-card overflow-hidden cursor-pointer group">
+                    <div class="aspect-[4/3] overflow-hidden border-b border-[#111111]">
+                        <img src="https://images.unsplash.com/photo-1515187029135-18ee286d815b?auto=format&fit=crop&w=800&q=80" alt="Stack Squad Meetup #24" onerror="this.src='https://placehold.co/600x450/EAEAEA/111111?text=Meetup+%2324'" class="w-full h-full object-cover bw-photo" />
+                    </div>
+                    <div class="p-4 flex items-center justify-between">
+                        <div>
+                            <h3 class="font-display font-bold text-sm">Stack Squad Meetup #24</h3>
+                            
+                        </div>
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded-full border border-[#111111] group-hover:bg-[#111111] group-hover:text-white transition-colors">Відкрити</span>
+                    </div>
+                </div>
+
+                <!-- Фото 2 -->
+                <div data-gallery="hackathons" onclick="openLightbox('https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1200&q=85', 'Нічна сесія кодингу на OpenCivic Hackathon')" class="gallery-item squad-card bw-card overflow-hidden cursor-pointer group">
+                    <div class="aspect-[4/3] overflow-hidden border-b border-[#111111]">
+                        <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=800&q=80" alt="Нічна сесія кодингу" onerror="this.src='https://placehold.co/600x450/EAEAEA/111111?text=Hackathon'" class="w-full h-full object-cover bw-photo" />
+                    </div>
+                    <div class="p-4 flex items-center justify-between">
+                        <div>
+                            <h3 class="font-display font-bold text-sm">OpenCivic Hackathon</h3>
+                            
+                        </div>
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded-full border border-[#111111] group-hover:bg-[#111111] group-hover:text-white transition-colors">Відкрити</span>
+                    </div>
+                </div>
+
+                <!-- Фото 3 -->
+                <div data-gallery="workshops" onclick="openLightbox('https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1200&q=85', 'Воркшоп із парного програмування та архітектури')" class="gallery-item squad-card bw-card overflow-hidden cursor-pointer group">
+                    <div class="aspect-[4/3] overflow-hidden border-b border-[#111111]">
+                        <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=800&q=80" alt="Воркшоп із парного програмування" onerror="this.src='https://placehold.co/600x450/EAEAEA/111111?text=Workshop'" class="w-full h-full object-cover bw-photo" />
+                    </div>
+                    <div class="p-4 flex items-center justify-between">
+                        <div>
+                            <h3 class="font-display font-bold text-sm">Architecture Workshop</h3>
+                            
+                        </div>
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded-full border border-[#111111] group-hover:bg-[#111111] group-hover:text-white transition-colors">Відкрити</span>
+                    </div>
+                </div>
+
+                <!-- Фото 4 -->
+                <div data-gallery="meetups" onclick="openLightbox('https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=1200&q=85', 'Нетворкінг після виступів спікерів')" class="gallery-item squad-card bw-card overflow-hidden cursor-pointer group">
+                    <div class="aspect-[4/3] overflow-hidden border-b border-[#111111]">
+                        <img src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=800&q=80" alt="Нетворкінг спільноти" onerror="this.src='https://placehold.co/600x450/EAEAEA/111111?text=Networking'" class="w-full h-full object-cover bw-photo" />
+                    </div>
+                    <div class="p-4 flex items-center justify-between">
+                        <div>
+                            <h3 class="font-display font-bold text-sm">Afterparty & Coffee</h3>
+                            
+                        </div>
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded-full border border-[#111111] group-hover:bg-[#111111] group-hover:text-white transition-colors">Відкрити</span>
+                    </div>
+                </div>
+
+                <!-- Фото 5 -->
+                <div data-gallery="hackathons" onclick="openLightbox('https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1200&q=85', 'Пітчинг проєктів перед журі та менторами')" class="gallery-item squad-card bw-card overflow-hidden cursor-pointer group">
+                    <div class="aspect-[4/3] overflow-hidden border-b border-[#111111]">
+                        <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=80" alt="Пітчинг проєктів" onerror="this.src='https://placehold.co/600x450/EAEAEA/111111?text=Demo+Day'" class="w-full h-full object-cover bw-photo" />
+                    </div>
+                    <div class="p-4 flex items-center justify-between">
+                        <div>
+                            <h3 class="font-display font-bold text-sm">Demo Day Фінал</h3>
+                            
+                        </div>
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded-full border border-[#111111] group-hover:bg-[#111111] group-hover:text-white transition-colors">Відкрити</span>
+                    </div>
+                </div>
+
+                <!-- Фото 6 -->
+                <div data-gallery="workshops" onclick="openLightbox('https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1200&q=85', 'Стратегічна сесія контриб’юторів StackUI')" class="gallery-item squad-card bw-card overflow-hidden cursor-pointer group">
+                    <div class="aspect-[4/3] overflow-hidden border-b border-[#111111]">
+                        <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=800&q=80" alt="Командна сесія StackUI" onerror="this.src='https://placehold.co/600x450/EAEAEA/111111?text=StackUI+Team'" class="w-full h-full object-cover bw-photo" />
+                    </div>
+                    <div class="p-4 flex items-center justify-between">
+                        <div>
+                            <h3 class="font-display font-bold text-sm">StackUI Contributors</h3>
+                        
+                        </div>
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded-full border border-[#111111] group-hover:bg-[#111111] group-hover:text-white transition-colors">Відкрити</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>

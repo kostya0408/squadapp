@@ -1,0 +1,108 @@
+/* Загальні стилі монохромної естетики Stack Squad */
+body {
+    background-color: #EAEAEA;
+    color: #111111;
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Моноширинні цифри для таймера та статистики */
+.tabular-nums {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Контрастний чорно-білий фільтр для всіх фотографій */
+.bw-photo {
+    filter: grayscale(100%) contrast(115%);
+    transition: filter 0.4s ease, transform 0.5s ease;
+}
+.bw-card:hover .bw-photo {
+    filter: grayscale(100%) contrast(128%);
+    transform: scale(1.03);
+}
+
+/* Фірмові Pill-кнопки з макета */
+.btn-pill-solid {
+    background-color: #111111;
+    color: #FFFFFF;
+    border: 1.5px solid #111111;
+    border-radius: 9999px;
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.btn-pill-solid:hover {
+    background-color: #2B2B2B;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px -8px rgba(17, 17, 17, 0.45);
+}
+.btn-pill-solid:active {
+    transform: translateY(0);
+}
+
+.btn-pill-outline {
+    background-color: transparent;
+    color: #111111;
+    border: 1.5px solid #111111;
+    border-radius: 9999px;
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.btn-pill-outline:hover {
+    background-color: #111111;
+    color: #FFFFFF;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px -8px rgba(17, 17, 17, 0.25);
+}
+.btn-pill-outline:active {
+    transform: translateY(0);
+}
+
+/* Картки з тонкими чорними рамками */
+.squad-card {
+    background-color: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(8px);
+    border: 1px solid #111111;
+    border-radius: 20px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+}
+.squad-card:hover {
+    background-color: #FFFFFF;
+    transform: translateY(-4px);
+    box-shadow: 0 16px 32px -12px rgba(17, 17, 17, 0.14);
+}
+
+/* Анімація перемикання вкладок SPA */
+.page-section {
+    animation: fadeSlideIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes fadeSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Підкреслення активного пункту меню */
+.nav-link {
+    position: relative;
+    padding: 6px 12px;
+    border-radius: 9999px;
+    transition: all 0.2s ease;
+}
+.nav-link.active {
+    background-color: #111111;
+    color: #FFFFFF;
+}
+.nav-link:not(.active):hover {
+    background-color: rgba(17, 17, 17, 0.08);
+}
+
+/* Панорамна колаж-смуга команди на головній сторінці (відтворення стилістики фото) */
+.hero-team-strip {
+    mask-image: linear-gradient(to top, rgba(0,0,0,1) 82%, rgba(0,0,0,0) 100%);
+    -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,1) 82%, rgba(0,0,0,0) 100%);
+}
