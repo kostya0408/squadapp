@@ -1,2 +1,14 @@
 <h1>Project#index</h1>
-<p>Find me in app/views/project/index.html.erb</p>
+
+
+<%= button_to "create", project_create_path, method: :get %>
+<% @projects.each do |c| %>
+
+  <li> 
+    <div>
+        <%= "#{c.name}, #{c.stack}" %> 
+        <%= button_to "edit", project_item_path(id: c.id), method: :get %>
+        
+    </div>
+  </li>
+ <% end %>

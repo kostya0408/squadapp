@@ -1,4 +1,10 @@
 <h1>requests</h1>
 <% @requests.each do |r| %> 
-<li><%= "#{r.name}, #{r.email}, #{r.message}" %></li>
+    <li> 
+        <div>
+            <%= "#{r.name}, #{r.email}, #{r.message}" %> 
+            <%= button_to "edit", request_item_path(id: r.id), method: :get %>
+            
+        </div>
+    </li>
 <% end %>  

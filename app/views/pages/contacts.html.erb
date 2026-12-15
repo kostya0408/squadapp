@@ -45,41 +45,33 @@
 
                 <!-- Права колонка: Мінімалістична форма зворотного зв'язку -->
                 <div class="lg:col-span-7">
-                    <form onsubmit="handleContactSubmit(event)" class="squad-card p-7 sm:p-10 space-y-5">
+                    
+                    <%= form_with model: @request, url: create_request_path do |form| %>
                         <h3 class="font-display font-bold text-2xl">Форма зворотного зв’язку</h3>
 
                         <div class="grid sm:grid-cols-2 gap-5">
+                        
                             <div>
                                 <label for="contact-name" class="block text-xs font-bold uppercase tracking-wider mb-2">Ваше ім’я *</label>
-                                <input id="contact-name" type="text" required placeholder="Тарас Шевченко" class="w-full px-4 py-3 rounded-xl bg-white border border-[#111111] text-sm focus:outline-none focus:ring-2 focus:ring-[#111111]" />
+                                <%= form.text_field :name,id: "contact-name", required: true, placeholder: "Тарас Шевченко", class: "w-full px-4 py-3 rounded-xl bg-white border border-[#111111] text-sm focus:outline-none focus:ring-2 focus:ring-[#111111]" %>
                             </div>
                             <div>
                                 <label for="contact-email" class="block text-xs font-bold uppercase tracking-wider mb-2">Email або Telegram *</label>
-                                <input id="contact-email" type="text" required placeholder="@username або email" class="w-full px-4 py-3 rounded-xl bg-white border border-[#111111] text-sm focus:outline-none focus:ring-2 focus:ring-[#111111]" />
+                                <%= form.text_field :email, id: "contact-email", required: true, placeholder: "@username or email", class: "w-full px-4 py-3 rounded-xl bg-white border border-[#111111] text-sm focus:outline-none focus:ring-2 focus:ring-[#111111]" %>
                             </div>
-                        </div>
-
-                        <div>
-                            <label for="contact-topic" class="block text-xs font-bold uppercase tracking-wider mb-2">Тема звернення</label>
-                            <select id="contact-topic" class="w-full px-4 py-3 rounded-xl bg-white border border-[#111111] text-sm focus:outline-none focus:ring-2 focus:ring-[#111111]">
-                                <option>Хочу стати спікером на мітапі</option>
-                                <option>Співпраця та спонсорство</option>
-                                <option>Долучитися до Open-Source проєкту</option>
-                                <option>Інше запитання</option>
-                            </select>
                         </div>
 
                         <div>
                             <label for="contact-message" class="block text-xs font-bold uppercase tracking-wider mb-2">Повідомлення *</label>
-                            <textarea id="contact-message" rows="4" required placeholder="Розкажіть коротко про вашу ідею або запит..." class="w-full px-4 py-3 rounded-xl bg-white border border-[#111111] text-sm focus:outline-none focus:ring-2 focus:ring-[#111111]"></textarea>
+                            <%= form.text_field :message, id: "contact-message", required: true, placeholder: "Розкажіть коротко про вашу ідею або запит...", class: "w-full px-4 py-3 rounded-xl bg-white border border-[#111111] text-sm focus:outline-none focus:ring-2 focus:ring-[#111111]" %>
+
                         </div>
 
                         <div class="pt-2">
-                            <button type="submit" class="w-full sm:w-auto btn-pill-solid px-9 py-3.5 text-sm font-semibold">
-                                Надіслати повідомлення
-                            </button>
+                            <%= form.submit "Надіслати повідомлення", type: "submit", class: "w-full sm:w-auto btn-pill-solid px-9 py-3.5 text-sm font-semibold" %>
                         </div>
-                    </form>
+                      <% end %>  
+                    
                 </div>
             </div>
         </div>

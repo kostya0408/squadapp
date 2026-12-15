@@ -6,6 +6,7 @@ class PagesController < ApplicationController
   end
 
   def contacts
+    @request = Request.new
   end
 
   def events
@@ -13,11 +14,13 @@ class PagesController < ApplicationController
   end
 
   def gallery
+    @cards = PhotoCard.all
   end
 
   def patreon
   end
 
   def projects
+    @projects = Project.all
   end
 end

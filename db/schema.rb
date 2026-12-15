@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_14_110936) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_15_100449) do
   create_table "active_storage_attachments", force: :cascade do |t|
     t.string "name", null: false
     t.string "record_type", null: false
@@ -77,7 +77,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_110936) do
     t.json "stack", default: [], null: false
     t.string "github_link"
     t.string "demo_link"
-    t.integer "status_id", null: false
+    t.integer "status_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["status_id"], name: "index_projects_on_status_id"

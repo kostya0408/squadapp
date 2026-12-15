@@ -106,3 +106,13 @@ body {
     mask-image: linear-gradient(to top, rgba(0,0,0,1) 82%, rgba(0,0,0,0) 100%);
     -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,1) 82%, rgba(0,0,0,0) 100%);
 }
+#events-list .event-item[data-status="past"] {
+  background-color: #D3D3D3 !important; /* новий фон картки */
+  color: #333333;                        /* новий колір тексту картки (за потреби) */
+}
+
+/* Фон і колір тексту внутрішнього квадрата з датою при data-status="past" */
+[data-status="past"] .event-date-box {
+  background-color: #444444 !important; /* новий фон блока дати */
+  color: #EAEAEA !important;            /* новий колір тексту всередині блока дати */
+}

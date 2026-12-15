@@ -1,0 +1,13 @@
+<%= form_with model: @card, url: photo_card_index_path do |form| %>
+    <div>
+        <%= form.label :name %><br>
+        <%= form.text_field :name %>
+    </div>
+    <div>
+        <%= form.label :photo %><br>
+        <%= form.file_field :photo %>
+    </div>  
+  
+    <%= form.submit "Create" %>
+    
+<% end %>

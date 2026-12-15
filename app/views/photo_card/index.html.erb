@@ -1,2 +1,12 @@
 <h1>PhotoCard#index</h1>
-<p>Find me in app/views/photo_card/index.html.erb</p>
+<%= button_to "create", photo_card_create_path, method: :get %>
+<% @cards.each do |c| %>
+
+  <li> 
+    <div>
+        <%= "#{c.name}, #{c.photo}" %> 
+        <%= button_to "edit", photo_card_item_path(id: c.id), method: :get %>
+        
+    </div>
+  </li>
+ <% end %>

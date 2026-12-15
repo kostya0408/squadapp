@@ -1,0 +1,10 @@
+<h1>Editor</h1>
+<div><%= "name: #{@request.name}" %></div>
+<div><%= "email: #{@request.email}" %></div>
+<div><%= "message: #{@request.message}" %></div>
+<div><%= "created_at: #{@request.created_at}" %></div>
+
+<%= button_to "Delete", request_item_path(@request.id), method: :delete %>
+<%= button_to "<", request_index_path, method: :get %>
+
+

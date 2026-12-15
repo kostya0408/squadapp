@@ -1,0 +1,23 @@
+
+<h1><%= @card.name %></h1>
+<div><%= "id: #{@card.id}" %></div>
+<div><%= image_tag @card.photo, width: 100  %></div>
+<div><%= "photo: #{@card.photo}" %></div>
+<div><%= "created_at: #{@card.created_at}" %></div>
+<div><%= "updated_at: #{@card.updated_at}" %></div>
+
+<%= form_with model: @card, url: photo_card_item_path(@card.id) do |form| %>
+    <div>
+        <%= form.label :name %><br>
+        <%= form.text_field :name %>
+    </div>
+    <div>
+        <%= form.label :photo %><br>
+        <%= form.file_field :photo %>
+    </div>  
+    
+    <%= form.submit "Update" %>
+    
+<% end %>
+<%= button_to "Delete", photo_card_item_path(@card.id), method: :delete %>
+<%= button_to "<", photo_card_index_path, method: :get %>

@@ -1,0 +1,28 @@
+<%= form_with model: @project, url: project_index_path do |form| %>
+    <div>
+        <%= form.label :name %><br>
+        <%= form.text_field :name %>
+    </div>
+    <div>
+        <%= form.label :description %><br>
+        <%= form.text_field :description %>
+    </div>  
+    <div>
+        <%= form.label :stack %><br>
+        <%= form.text_field :stack %>
+    </div>  
+    <div>
+        <%= form.label :status_id %><br>
+        <%= form.text_field :status_id %>
+    </div>   
+    <div>
+        <%= form.label :github_link %><br>
+        <%= form.text_field :github_link %>
+    </div>    
+    <div>
+        <%= form.label :demo_link %><br>
+        <%= form.text_field :demo_link %>
+    </div>     
+    <%= form.submit "Create" %>
+    
+<% end %>
