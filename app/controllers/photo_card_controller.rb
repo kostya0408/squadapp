@@ -1,4 +1,5 @@
 class PhotoCardController < ApplicationController
+   include AdminAuth
    def index
     @cards = PhotoCard.all
   end

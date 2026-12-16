@@ -1,6 +1,8 @@
 Rails.application.routes.draw do
+  resource :session
+  resources :passwords, param: :token
  
-  root "pages#index"
+  root "pages#index", as: "root"
   get "about", to: "pages#about"
   get "contacts", to: "pages#contacts" 
   get "events", to: "pages#events"
@@ -39,7 +41,8 @@ Rails.application.routes.draw do
   post "contacts", to: "request#create", as: "create_request"
   delete "request/:id", to: "request#delete"
   
-
+  get "sign_up", to: "auth#show", as: "register"
+  post "sign_up", to: "auth#create"
 
 
 

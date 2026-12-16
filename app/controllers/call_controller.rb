@@ -1,4 +1,6 @@
 class CallController < ApplicationController
+  include AdminAuth
+ 
   def index
     @calls = Call.all
   end
