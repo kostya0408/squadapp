@@ -1,15 +1,18 @@
-<h1>Call#index</h1>
 
-<%= button_to "create", call_create_path, method: :get %>
-<% @calls.each do |c| %>
 
-  <li> 
-    <div>
-        <%= "#{c.name}, #{c.call_type}, #{c.starts_at}" %> 
-        <%= button_to "edit", call_item_path(id: c.id), method: :get %>
-        
+<div class="max-w-4xl mx-auto p-6 space-y-4">
+  <div class="flex items-center justify-between">
+    <h1 class="font-display font-extrabold text-2xl">Call#index</h1>
+    <%= link_to "create", call_create_path, class: "btn-pill-solid px-5 py-2 text-sm font-semibold", method: :get %>
+  </div>
+
+  <% @calls.each do |call| %>
+    <div class="squad-card p-5 flex items-center justify-between gap-4">
+      <div>
+        <div class="font-bold"><%= call.name %> • <%= call.call_type %></div>
+        <div class="text-sm text-[#555555] tabular-nums"><%= call.starts_at %></div>
+      </div>
+      <%= link_to "edit", call_item_path(id: call.id), class: "btn-pill-outline px-4 py-1.5 text-sm font-semibold shrink-0", method: :get %>
     </div>
-  </li>
- <% end %>
-
-
+  <% end %>
+</div>

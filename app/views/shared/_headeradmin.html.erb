@@ -1,0 +1,24 @@
+<header class="w-full py-4 px-4 sm:px-8 border-b border-[#111111]/15 bg-[#EAEAEA]/95 backdrop-blur-sm sticky top-0 z-40">
+  <div class="max-w-6xl mx-auto flex items-center justify-between gap-4">
+    <div class="flex items-center gap-3">
+      
+       <button onclick="location.href='<%= root_path %>'" class="flex items-center gap-2.5 text-left group focus:outline-none">
+                <%= image_tag "logo.png", alt: "Stack Squad Logo", class: "w-9 h-9 rounded-full object-cover group-hover:scale-105 transition-transform"%>
+                <span class="font-display font-extrabold text-lg sm:text-xl tracking-tight text-[#111111]">
+            Stack Squad
+          </span>
+        </button>
+      <span class="px-2.5 py-0.5 rounded-full border border-[#111111] text-[10px] font-bold uppercase tracking-widest text-[#111111]">
+        Admin
+      </span>
+    </div>
+
+    <nav class="hidden lg:flex items-center gap-1 text-sm font-medium" aria-label="Головна навігація">
+                <button data-nav="home" onclick="location.href='<%= call_index_path %>'" class="nav-link <%= 'active' if current_page?(root_path) %>">Call</button>
+                <button data-nav="about" onclick="location.href='<%= project_index_path %>'" class="nav-link <%= 'active' if current_page?(about_path) %>">Project</button>
+                <button data-nav="projects" onclick="location.href='<%= photo_card_index_path %>'" class="nav-link <%= 'active' if current_page?(projects_path) %>">Photo_card</button>
+                <button data-nav="events" onclick="location.href='<%= request_index_path %>'" class="nav-link <%= 'active' if current_page?(events_path) %>">Request</button>
+                
+            </nav>
+
+</header>

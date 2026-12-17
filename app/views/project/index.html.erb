@@ -1,14 +1,18 @@
-<h1>Project#index</h1>
 
 
-<%= button_to "create", project_create_path, method: :get %>
-<% @projects.each do |c| %>
+ <div class="max-w-4xl mx-auto p-6 space-y-4">
+  <div class="flex items-center justify-between">
+    <h1 class="font-display font-extrabold text-2xl">Project#index</h1>
+    <%= link_to "create", project_create_path, class: "btn-pill-solid px-5 py-2 text-sm font-semibold", method: :get %>
+  </div>
 
-  <li> 
-    <div>
-        <%= "#{c.name}, #{c.stack}" %> 
-        <%= button_to "edit", project_item_path(id: c.id), method: :get %>
-        
+  <% @projects.each do |project| %>
+    <div class="squad-card p-5 flex items-center justify-between gap-4">
+      <div>
+        <div class="font-bold"><%= project.name %> • <%= project.stack %></div>
+        <div class="text-sm text-[#555555] tabular-nums"><%= project.created_at %></div>
+      </div>
+      <%= link_to "edit", project_item_path(id: project.id), class: "btn-pill-outline px-4 py-1.5 text-sm font-semibold shrink-0", method: :get %>
     </div>
-  </li>
- <% end %>
+  <% end %>
+</div>

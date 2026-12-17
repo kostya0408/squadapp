@@ -1,10 +1,17 @@
-<h1>requests</h1>
-<% @requests.each do |r| %> 
-    <li> 
-        <div>
-            <%= "#{r.name}, #{r.email}, #{r.message}" %> 
-            <%= button_to "Info", request_item_path(id: r.id), method: :get %>
-            
+ 
+
+<div class="max-w-4xl mx-auto p-6 space-y-3">
+  <h1 class="font-display font-extrabold text-2xl mb-4">Requests</h1>
+
+  <% @requests.each do |r| %>
+    <div class="squad-card p-4 flex items-center justify-between gap-4">
+        <div class="text-sm">
+            <div> <span class="font-semibold text-[18px]"><%= r.name %>, <%= r.email %></span></div>
+            <div class="text-[16px] text-[#555555]"><%= r.message %></div>
+        
         </div>
-    </li>
-<% end %>  
+      
+      <%= link_to "Info", request_item_path(r), class: "btn-pill-outline px-4 py-1.5 text-xs font-semibold shrink-0",  method: :get %>
+    </div>
+  <% end %>
+</div>

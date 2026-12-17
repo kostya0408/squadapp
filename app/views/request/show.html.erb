@@ -1,10 +1,18 @@
-<h1>Editor</h1>
-<div><%= "name: #{@request.name}" %></div>
-<div><%= "email: #{@request.email}" %></div>
-<div><%= "message: #{@request.message}" %></div>
-<div><%= "created_at: #{@request.created_at}" %></div>
 
-<%= button_to "Delete", request_item_path(@request.id), method: :delete %>
-<%= button_to "<", request_index_path, method: :get %>
+<div class="max-w-2xl mx-auto p-6 space-y-4">
+ 
 
+  <div class="squad-card p-6 space-y-2 text-[16px]">
+    <h1 class="font-display font-extrabold text-xl mb-2">Editor</h1>
+    <div>name: <%= @request.name %></div>
+    <div>email: <%= @request.email %></div>
+    <div>message: <%= @request.message %></div>
+    <div>created_at: <%= @request.created_at %></div>
 
+    <div class="pt-4 flex justify-between">
+      <%= link_to "<", request_index_path, class: "btn-pill-outline inline-block px-4 py-1 text-sm font-bold" %>
+      <%= button_to "Delete", request_item_path(@request), method: :delete, class: "btn-pill-solid px-5 py-2 text-xs font-semibold" %>
+       
+    </div>
+  </div>
+</div>

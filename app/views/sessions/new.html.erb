@@ -1,11 +1,70 @@
 <%= tag.div(flash[:alert], style: "color:red") if flash[:alert] %>
 <%= tag.div(flash[:notice], style: "color:green") if flash[:notice] %>
 
-<%= form_with url: session_path do |form| %>
-  <%= form.email_field :email_address, required: true, autofocus: true, autocomplete: "username", placeholder: "Enter your email address", value: params[:email_address] %><br>
-  <%= form.password_field :password, required: true, autocomplete: "current-password", placeholder: "Enter your password", maxlength: 72 %><br>
-  <%= form.submit "Sign in" %>
-<% end %>
-<br>
 
-<%= link_to "Forgot password?", new_password_path %>
+
+
+<div class="w-full max-w-md mx-auto">
+      <div class="squad-card auth-card p-7 sm:p-10">
+        <!-- Заголовок -->
+        <div class="text-center mb-8">
+          <span class="inline-block px-3 py-1 rounded-full border border-[#111111] text-[11px] font-semibold uppercase tracking-widest mb-3">
+            Stack Squad 
+          </span>
+          <h1 class="font-display font-extrabold text-2xl sm:text-3xl text-[#111111]">
+            З поверненням
+          </h1>
+          <p class="mt-2 text-sm text-[#555555]">
+            Увійдіть, щоб керувати записами на події та доступом до спільноти.
+          </p>
+        </div>
+
+        <!-- Форма -->
+        
+        <%= form_with url: session_path, class: "space-y-4" do |form|  %>
+          <div>
+            <label for="signin-email" class="block text-xs font-semibold uppercase tracking-wider text-[#333333] mb-1.5">
+              Email
+            </label>
+             <%= form.email_field :email_address, required: true, autofocus: true, class: "squad-input", autocomplete: "username", placeholder: "Enter your email address", value: params[:email_address] %>
+
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label for="signin-password" class="block text-xs font-semibold uppercase tracking-wider text-[#333333]">
+                Пароль
+              </label>
+              <%= link_to "Forgot password?", new_password_path, class: "text-xs text-[#555555] hover:text-[#111111] underline" %>
+              
+            </div>
+            <div class="relative">
+              <%= form.password_field :password, required: true, class: "squad-input pr-20", autocomplete: "current-password", placeholder: "Enter your password", maxlength: 72 %><br>
+
+            </div>
+          </div>
+
+          
+          <%= form.submit "Увійти", class: "w-full btn-pill-solid py-3.5 text-sm font-semibold mt-2" %>
+          <% end %>
+        </form>
+
+        <!-- Розділювач -->
+        <div class="relative my-6 text-center">
+          <div class="absolute inset-0 flex items-center">
+            <div class="w-full border-t border-[#E0E0E0]"></div>
+          </div>
+          <span class="relative bg-white px-3 text-xs uppercase tracking-widest text-[#777777]">
+            або
+          </span>
+        </div>
+
+        
+
+        <!-- Посилання на реєстрацію -->
+        <p class="mt-7 text-center text-xs sm:text-sm text-[#555555]">
+          Ще немає акаунту?
+           <%= link_to "Зареєструватися", sign_up_path, class: "font-bold text-[#111111] underline ml-1" %>
+        </p>
+      </div>
+    </div>

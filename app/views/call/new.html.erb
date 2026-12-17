@@ -1,28 +1,37 @@
-<%= form_with model: @call, url: call_index_path do |form| %>
+
+<div class="max-w-3xl mx-auto p-6 space-y-5">
+  
+  
+  <%= form_with model: @call, url: call_index_path, class: "squad-card p-6 space-y-3" do |f| %>
     <div>
-        <%= form.label :name %><br>
-        <%= form.text_field :name %>
+      <%= f.label :name, class: "block text-xs font-semibold mb-1" %>
+      <%= f.text_field :name, class: "w-full px-3 py-2 rounded-xl border border-[#CCCCCC] bg-[#F7F7F7]" %>
     </div>
     <div>
-        <%= form.label :detail %><br>
-        <%= form.text_field :detail %>
-    </div>  
+      <%= f.label :detail, class: "block text-xs font-semibold mb-1" %>
+      <%= f.text_field :detail, class: "w-full px-3 py-2 rounded-xl border border-[#CCCCCC] bg-[#F7F7F7]" %>
+    </div>
     <div>
-        <%= form.label :call_type %><br>
-        <%= form.text_field :call_type %>
-    </div>  
+      <%= f.label :call_type, class: "block text-xs font-semibold mb-1" %>
+      <%= f.text_field :call_type, class: "w-full px-3 py-2 rounded-xl border border-[#CCCCCC] bg-[#F7F7F7]" %>
+    </div>
     <div>
-        <%= form.label :summary %><br>
-        <%= form.text_field :summary %>
-    </div>   
+      <%= f.label :summary, class: "block text-xs font-semibold mb-1" %>
+      <%= f.text_field :summary, class: "w-full px-3 py-2 rounded-xl border border-[#CCCCCC] bg-[#F7F7F7]" %>
+    </div>
     <div>
-        <%= form.label :link %><br>
-        <%= form.text_field :link %>
-    </div>    
+      <%= f.label :link, class: "block text-xs font-semibold mb-1" %>
+      <%= f.text_field :link, class: "w-full px-3 py-2 rounded-xl border border-[#CCCCCC] bg-[#F7F7F7]" %>
+    </div>
     <div>
-        <%= form.label :starts_at %><br>
-        <%= form.datetime_field :starts_at %>
-    </div>     
-    <%= form.submit "Create" %>
-    
-<% end %>
+      <%= f.label :starts_at, class: "block text-xs font-semibold mb-1" %>
+      <%= f.datetime_local_field :starts_at, class: "w-full px-3 py-2 rounded-xl border border-[#CCCCCC] bg-[#F7F7F7]" %>
+    </div>
+
+
+    <div class="pt-3 flex items-center justify-between">
+      <%= f.submit "Create", class: "btn-pill-solid px-6 py-2 text-sm font-semibold" %>
+    </div>
+  <% end %>
+  <%= link_to "<", call_index_path, class: "btn-pill-outline inline-block px-4 py-1 text-sm font-bold" %>
+</div>

@@ -44,6 +44,7 @@ Rails.application.routes.draw do
   get "sign_up", to: "auth#show", as: "register"
   post "sign_up", to: "auth#create"
 
+  get "sign_in", to: "sessions#new", as: :sign_in
 
 
 end

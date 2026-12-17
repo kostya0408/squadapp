@@ -1,41 +1,46 @@
-<h1><%= @project.name %></h1>
-<div><%= "id: #{@project.id}" %></div>
-<div><%= "detail: #{@project.description}" %></div>
-<div><%= "stack: #{@project.stack}" %></div>
-<div><%= "status: #{@project.status_id}" %></div>
-<div><%= "github_link: #{@project.github_link}" %></div>
-<div><%= "demo_link: #{@project.demo_link}" %></div>
-<div><%= "created_at: #{@project.created_at}" %></div>
-<div><%= "updated_at: #{@project.updated_at}" %></div>
-
-
-<%= form_with model: @project, url: project_item_path(@project.id) do |form| %>
+<div class="max-w-3xl mx-auto p-6 space-y-5">
+<div class="squad-card p-6 space-y-1 text-sm">
+    <h1 class="font-display font-extrabold text-xl mb-2"><%= @project.name %></h1>
+    <div>id: <%= @project.id %></div>
+    <div>description: <%= @project.description %></div>
+    <div>stack: <%= @project.stack %></div>
+    <div>status: <%= @project.status_id %></div>
+    <div>github_link: <%= @project.github_link %></div>
+    <div>demo_link: <%= @project.demo_link %></div>
+    <div>created_at: <%= @project.created_at %></div>
+    <div>updated_at: <%= @project.updated_at %></div>
+  </div>
+<%= form_with model: @project, url: project_item_path(@project.id), class: "squad-card p-6 space-y-3" do |f| %>
     <div>
-        <%= form.label :name %><br>
-        <%= form.text_field :name %>
+      <%= f.label :name, class: "block text-xs font-semibold mb-1" %>
+      <%= f.text_field :name, class: "w-full px-3 py-2 rounded-xl border border-[#CCCCCC] bg-[#F7F7F7]" %>
     </div>
     <div>
-        <%= form.label :description %><br>
-        <%= form.text_field :description %>
-    </div>  
+      <%= f.label :description, class: "block text-xs font-semibold mb-1" %>
+      <%= f.text_field :description, class: "w-full px-3 py-2 rounded-xl border border-[#CCCCCC] bg-[#F7F7F7]" %>
+    </div>
     <div>
-        <%= form.label :stack %><br>
-        <%= form.text_field :stack %>
-    </div>  
+      <%= f.label :stack, class: "block text-xs font-semibold mb-1" %>
+      <%= f.text_field :stack, class: "w-full px-3 py-2 rounded-xl border border-[#CCCCCC] bg-[#F7F7F7]" %>
+    </div>
     <div>
-        <%= form.label :status_id %><br>
-        <%= form.text_field :status_id %>
-    </div>   
+      <%= f.label :status_id, class: "block text-xs font-semibold mb-1" %>
+      <%= f.text_field :status_id, class: "w-full px-3 py-2 rounded-xl border border-[#CCCCCC] bg-[#F7F7F7]" %>
+    </div>
     <div>
-        <%= form.label :github_link %><br>
-        <%= form.text_field :github_link %>
-    </div>    
+      <%= f.label :github_link, class: "block text-xs font-semibold mb-1" %>
+      <%= f.text_field :github_link, class: "w-full px-3 py-2 rounded-xl border border-[#CCCCCC] bg-[#F7F7F7]" %>
+    </div>
     <div>
-        <%= form.label :demo_link %><br>
-        <%= form.text_field :demo_link %>
-    </div>  
-    <%= form.submit "Update" %>
-    
-<% end %>
-<%= button_to "Delete", project_item_path(@project.id), method: :delete %>
-<%= button_to "<", project_index_path, method: :get %>
+      <%= f.label :demo_link, class: "block text-xs font-semibold mb-1" %>
+      <%= f.text_field :demo_link, class: "w-full px-3 py-2 rounded-xl border border-[#CCCCCC] bg-[#F7F7F7]" %>
+    </div>
+
+
+    <div class="pt-3 flex items-center justify-between">
+      <%= f.submit "Update", class: "btn-pill-solid px-6 py-2 text-sm font-semibold" %>
+    </div>
+  <% end %>
+  <%= button_to "Delete", project_item_path(@project.id), method: :delete, class: "btn-pill-outline px-5 py-2 text-sm font-semibold" %>
+  <%= link_to "<", project_index_path, class: "btn-pill-outline inline-block px-4 py-1 text-sm font-bold" %>
+</div>

@@ -1,5 +1,6 @@
 class RequestController < ApplicationController
    include AdminAuth
+   layout "auth"
     def index
         @requests = Request.all
     end

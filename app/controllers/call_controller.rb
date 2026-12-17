@@ -1,6 +1,6 @@
 class CallController < ApplicationController
   include AdminAuth
- 
+  layout "auth"
   def index
     @calls = Call.all
   end

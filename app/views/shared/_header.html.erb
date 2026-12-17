@@ -12,20 +12,19 @@
 
             <!-- Десктопна навігація -->
             <nav class="hidden lg:flex items-center gap-1 text-sm font-medium" aria-label="Головна навігація">
-                <button data-nav="home" onclick="location.href='<%= root_path %>'" class="nav-link">Головна</button>
-                <button data-nav="about" onclick="location.href='<%= about_path %>'" class="nav-link ">Про нас</button>
-                <button data-nav="projects" onclick="location.href='<%= projects_path %>'" class="nav-link active">Проекти</button>
-                <button data-nav="events" onclick="location.href='<%= events_path %>'" class="nav-link">Події</button>
-
-                <button data-nav="gallery" onclick="location.href='<%= gallery_path %>'" class="nav-link">Галерея</button>
-                <button data-nav="patreon" onclick="location.href='<%= patreon_path %>'" class="nav-link">Patreon</button>
-                <button data-nav="contacts" onclick="location.href='<%= contacts_path %>'" class="nav-link">Контакти</button>
+                <button data-nav="home" onclick="location.href='<%= root_path %>'" class="nav-link <%= 'active' if current_page?(root_path) %>">Головна</button>
+                <button data-nav="about" onclick="location.href='<%= about_path %>'" class="nav-link <%= 'active' if current_page?(about_path) %>">Про нас</button>
+                <button data-nav="projects" onclick="location.href='<%= projects_path %>'" class="nav-link <%= 'active' if current_page?(projects_path) %>">Проекти</button>
+                <button data-nav="events" onclick="location.href='<%= events_path %>'" class="nav-link <%= 'active' if current_page?(events_path) %>">Події</button>
+                <button data-nav="gallery" onclick="location.href='<%= gallery_path %>'" class="nav-link <%= 'active' if current_page?(gallery_path) %>">Галерея</button>
+                <button data-nav="patreon" onclick="location.href='<%= patreon_path %>'" class="nav-link <%= 'active' if current_page?(patreon_path) %>">Patreon</button>
+                <button data-nav="contacts" onclick="location.href='<%= contacts_path %>'" class="nav-link <%= 'active' if current_page?(contacts_path) %>">Контакти</button>
             </nav>
 
             <!-- Кнопка швидкої дії + Мобільне меню -->
             <div class="flex items-center gap-2.5">
-                <button onclick="openRegisterModal('Stack Squad Meetup #25')" class="hidden sm:inline-flex btn-pill-solid px-5 py-2 text-xs sm:text-sm font-semibold">
-                    Записатися
+                <button onclick="location.href='<%= sign_in_path %>'" class="hidden sm:inline-flex btn-pill-solid px-5 py-2 text-xs sm:text-sm font-semibold">
+                    Увійти
                 </button>
                 <button id="mobileMenuBtn" onclick="toggleMobileMenu()" aria-label="Відкрити меню" class="lg:hidden p-2.5 rounded-full border border-[#111111] text-[#111111] hover:bg-[#111111] hover:text-white transition-colors">
                     <svg id="menuIconOpen" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -52,8 +51,8 @@
             <button data-nav="contacts" onclick="location.href='<%= contacts_path %>'" class="nav-link text-center py-2.5">Контакти</button>
         </div>
         <div class="pt-2">
-            <button onclick="openRegisterModal('Stack Squad Meetup #25')" class="w-full btn-pill-solid py-3 text-sm font-semibold">
-                Записатися на зустріч
+            <button onclick="location.href='<%= sign_in_path %>'" class="w-full btn-pill-solid py-3 text-sm font-semibold">
+                Увійти
             </button>
         </div>
     </div>

@@ -1,5 +1,6 @@
 class ProjectController < ApplicationController
    include AdminAuth
+   layout "auth"
    def index
     @projects = Project.all
   end

@@ -1,10 +1,38 @@
+:root {
+    --bg-main: #EAEAEA;
+    --ink-black: #111111;
+    --ink-muted: #555555;
+    --card-bg: #FFFFFF;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
 /* Загальні стилі монохромної естетики Stack Squad */
 body {
-    background-color: #EAEAEA;
-    color: #111111;
-    font-family: 'Inter', sans-serif;
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg-main);
+    color: var(--ink-black);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
+    display: flex;
+    flex-direction: column;
+}
+
+.font-display {
+    font-family: 'Montserrat', sans-serif;
+}
+
+/* Обгортка для сторінок входу / реєстрації (центрує картку) */
+.auth-wrapper {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 16px;
 }
 
 /* Моноширинні цифри для таймера та статистики */
@@ -24,10 +52,11 @@ body {
 
 /* Фірмові Pill-кнопки з макета */
 .btn-pill-solid {
-    background-color: #111111;
+    background-color: var(--ink-black);
     color: #FFFFFF;
-    border: 1.5px solid #111111;
+    border: 1.5px solid var(--ink-black);
     border-radius: 9999px;
+    cursor: pointer;
     transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .btn-pill-solid:hover {
@@ -41,13 +70,14 @@ body {
 
 .btn-pill-outline {
     background-color: transparent;
-    color: #111111;
-    border: 1.5px solid #111111;
+    color: var(--ink-black);
+    border: 1.5px solid var(--ink-black);
     border-radius: 9999px;
+    cursor: pointer;
     transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .btn-pill-outline:hover {
-    background-color: #111111;
+    background-color: var(--ink-black);
     color: #FFFFFF;
     transform: translateY(-2px);
     box-shadow: 0 10px 20px -8px rgba(17, 17, 17, 0.25);
@@ -60,14 +90,47 @@ body {
 .squad-card {
     background-color: rgba(255, 255, 255, 0.72);
     backdrop-filter: blur(8px);
-    border: 1px solid #111111;
+    border: 1px solid var(--ink-black);
     border-radius: 20px;
     transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
 }
 .squad-card:hover {
-    background-color: #FFFFFF;
+    background-color: var(--card-bg);
     transform: translateY(-4px);
     box-shadow: 0 16px 32px -12px rgba(17, 17, 17, 0.14);
+}
+
+/* Окремий стиль картки для форм авторизації (без стрибка при hover і з білим фоном) */
+.squad-card.auth-card {
+    background-color: var(--card-bg);
+    border: 1px solid rgba(17, 17, 17, 0.12);
+    border-radius: 24px;
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.06);
+    animation: authFadeIn 0.3s ease-out;
+}
+.squad-card.auth-card:hover {
+    transform: none;
+}
+
+/* Поля вводу */
+.squad-input {
+    width: 100%;
+    padding: 12px 16px;
+    border-radius: 12px;
+    background-color: #F5F5F5;
+    border: 1px solid #D4D4D4;
+    font-size: 14px;
+    color: var(--ink-black);
+    transition: all 0.2s ease;
+}
+.squad-input::placeholder {
+    color: #888888;
+}
+.squad-input:focus {
+    outline: none;
+    background-color: var(--card-bg);
+    border-color: var(--ink-black);
+    box-shadow: 0 0 0 3px rgba(17, 17, 17, 0.12);
 }
 
 /* Анімація перемикання вкладок SPA */
@@ -86,6 +149,17 @@ body {
     }
 }
 
+@keyframes authFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
 /* Підкреслення активного пункту меню */
 .nav-link {
     position: relative;
@@ -94,25 +168,25 @@ body {
     transition: all 0.2s ease;
 }
 .nav-link.active {
-    background-color: #111111;
+    background-color: var(--ink-black);
     color: #FFFFFF;
 }
 .nav-link:not(.active):hover {
     background-color: rgba(17, 17, 17, 0.08);
 }
 
-/* Панорамна колаж-смуга команди на головній сторінці (відтворення стилістики фото) */
+/* Панорамна колаж-смуга команди на головній сторінці */
 .hero-team-strip {
     mask-image: linear-gradient(to top, rgba(0,0,0,1) 82%, rgba(0,0,0,0) 100%);
     -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,1) 82%, rgba(0,0,0,0) 100%);
 }
+
 #events-list .event-item[data-status="past"] {
-  background-color: #D3D3D3 !important; /* новий фон картки */
-  color: #333333;                        /* новий колір тексту картки (за потреби) */
+    background-color: #D3D3D3 !important;
+    color: #333333;
 }
 
-/* Фон і колір тексту внутрішнього квадрата з датою при data-status="past" */
 [data-status="past"] .event-date-box {
-  background-color: #444444 !important; /* новий фон блока дати */
-  color: #EAEAEA !important;            /* новий колір тексту всередині блока дати */
+    background-color: #444444 !important;
+    color: #EAEAEA !important;
 }

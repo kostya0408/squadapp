@@ -1,46 +1,52 @@
 
-<h1><%= @call.name %></h1>
-<div><%= "id: #{@call.id}" %></div>
-<div><%= "detail: #{@call.detail}" %></div>
-<div><%= "type: #{@call.call_type}" %></div>
-<div><%= "summary: #{@call.summary}" %></div>
-<div><%= "link: #{@call.link}" %></div>
-<div><%= "starts_at: #{@call.starts_at}" %></div>
-<div><%= "created_at: #{@call.created_at}" %></div>
-<div><%= "updated_at: #{@call.updated_at}" %></div>
-<ul>
-<% @call.attendances.each do |a| %>
-    <li><%= "#{a.name}, #{a.email}" %></li>
-<% end %>
-</ul>
 
-<%= form_with model: @call, url: call_item_path(@call.id) do |form| %>
+
+<div class="max-w-3xl mx-auto p-6 space-y-5">
+  
+
+  <div class="squad-card p-6 space-y-1 text-sm">
+    <h1 class="font-display font-extrabold text-xl mb-2"><%= @call.name %></h1>
+    <div>id: <%= @call.id %></div>
+    <div>detail: <%= @call.detail %></div>
+    <div>type: <%= @call.call_type %></div>
+    <div>summary: <%= @call.summary %></div>
+    <div>link: <%= @call.link %></div>
+    <div>starts_at: <%= @call.starts_at %></div>
+    <div>created_at: <%= @call.created_at %></div>
+    <div>updated_at: <%= @call.updated_at %></div>
+  </div>
+  
+  <%= form_with model: @call, url: call_item_path(@call.id), class: "squad-card p-6 space-y-3" do |f| %>
     <div>
-        <%= form.label :name %><br>
-        <%= form.text_field :name %>
+      <%= f.label :name, class: "block text-xs font-semibold mb-1" %>
+      <%= f.text_field :name, class: "w-full px-3 py-2 rounded-xl border border-[#CCCCCC] bg-[#F7F7F7]" %>
     </div>
     <div>
-        <%= form.label :detail %><br>
-        <%= form.text_field :detail %>
-    </div>  
+      <%= f.label :detail, class: "block text-xs font-semibold mb-1" %>
+      <%= f.text_field :detail, class: "w-full px-3 py-2 rounded-xl border border-[#CCCCCC] bg-[#F7F7F7]" %>
+    </div>
     <div>
-        <%= form.label :call_type %><br>
-        <%= form.text_field :call_type %>
-    </div>  
+      <%= f.label :call_type, class: "block text-xs font-semibold mb-1" %>
+      <%= f.text_field :call_type, class: "w-full px-3 py-2 rounded-xl border border-[#CCCCCC] bg-[#F7F7F7]" %>
+    </div>
     <div>
-        <%= form.label :summary %><br>
-        <%= form.text_field :summary %>
-    </div>   
+      <%= f.label :summary, class: "block text-xs font-semibold mb-1" %>
+      <%= f.text_field :summary, class: "w-full px-3 py-2 rounded-xl border border-[#CCCCCC] bg-[#F7F7F7]" %>
+    </div>
     <div>
-        <%= form.label :link %><br>
-        <%= form.text_field :link %>
-    </div>    
+      <%= f.label :link, class: "block text-xs font-semibold mb-1" %>
+      <%= f.text_field :link, class: "w-full px-3 py-2 rounded-xl border border-[#CCCCCC] bg-[#F7F7F7]" %>
+    </div>
     <div>
-        <%= form.label :starts_at %><br>
-        <%= form.datetime_field :starts_at %>
-    </div>     
-    <%= form.submit "Update" %>
-    
-<% end %>
-<%= button_to "Delete", call_item_path(@call.id), method: :delete %>
-<%= button_to "<", call_index_path, method: :get %>
+      <%= f.label :starts_at, class: "block text-xs font-semibold mb-1" %>
+      <%= f.datetime_local_field :starts_at, class: "w-full px-3 py-2 rounded-xl border border-[#CCCCCC] bg-[#F7F7F7]" %>
+    </div>
+
+
+    <div class="pt-3 flex items-center justify-between">
+      <%= f.submit "Update", class: "btn-pill-solid px-6 py-2 text-sm font-semibold" %>
+    </div>
+  <% end %>
+  <%= button_to "Delete", call_item_path(@call.id), method: :delete, class: "btn-pill-outline px-5 py-2 text-sm font-semibold" %>
+  <%= link_to "<", call_index_path, class: "btn-pill-outline inline-block px-4 py-1 text-sm font-bold" %>
+</div>

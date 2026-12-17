@@ -1,6 +1,7 @@
 class AuthController < ApplicationController
     include Authentication
     skip_before_action :require_authentication
+     layout "application"
     def show
         @user = User.new
     end

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+  <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <%= favicon_link_tag "logo.png" %>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Montserrat:wght@600;700;800&display=swap"
+        rel="stylesheet">
+
+  <title>Stack Squad</title>
+  <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Montserrat', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        squad: {
+                            bg: '#EAEAEA',
+                            bgLight: '#EFEFEF',
+                            ink: '#111111',
+                            muted: '#555555',
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+  </head>
+  <body>
+    <%= render "shared/headeradmin" %>
+    <main>
+      <%= yield %>
+    </main>
+  </body>
+</html>

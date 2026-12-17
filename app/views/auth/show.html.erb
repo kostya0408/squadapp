@@ -1,17 +1,43 @@
-<%= form_with model: @user, url: register_path do |form| %>
-    <div>
-        <%= form.label :email_address %><br>
-        <%= form.text_field :email_address %>
+
+    <div class="w-full max-w-md mx-auto">
+        <div class="squad-card auth-card p-7 sm:p-10">
+            <!-- Заголовок -->
+            <div class="text-center mb-8">
+                <span class="inline-block px-3 py-1 rounded-full border border-[#111111] text-[11px] font-semibold uppercase tracking-widest mb-3">
+                    Новий учасник
+                </span>
+                <h1 class="font-display font-extrabold text-2xl sm:text-3xl text-[#111111]">
+                    Приєднатися до Squad
+                </h1>
+                <p class="mt-2 text-sm text-[#555555]">
+                    Створіть профіль, щоб реєструватись на мітапи та брати участь у проєктах.
+                </p>
+            </div>
+
+            <!-- Форма -->
+            <%= form_with model: @user, url: register_path, html: { class: "space-y-4" } do |form| %>
+                <div>
+                    <%= form.label :email_address, "Email", for: "signup-email", class: "block text-xs font-semibold uppercase tracking-wider text-[#333333] mb-1.5" %>
+                    <%= form.email_field :email_address, id: "signup-email", required: true, placeholder: "dev@stacksquad.ua", class: "squad-input" %>
+                </div>
+
+                <div>
+                    <%= form.label :password, "Пароль", for: "signup-password", class: "block text-xs font-semibold uppercase tracking-wider text-[#333333] mb-1.5" %>
+                    <%= form.password_field :password, id: "signup-password", required: true, placeholder: "Мінімум 6 символів", class: "squad-input" %>
+                </div>
+
+                <div>
+                    <%= form.label :password_confirmation, "Повторний Пароль", for: "signup-password-confirmation", class: "block text-xs font-semibold uppercase tracking-wider text-[#333333] mb-1.5" %>
+                    <%= form.password_field :password_confirmation, id: "signup-password-confirmation", required: true, placeholder: "Мінімум 6 символів", class: "squad-input" %>
+                </div>
+
+                <%= form.submit "Create", class: "w-full btn-pill-solid py-3.5 text-sm font-semibold mt-2" %>
+            <% end %>
+
+            <!-- Посилання на вхід -->
+            <p class="mt-7 text-center text-xs sm:text-sm text-[#555555]">
+                Вже є акаунт?
+                <%= link_to "Увійти", sign_in_path, class: "font-bold text-[#111111] underline ml-1" %>
+            </p>
+        </div>
     </div>
-    <div>
-        <%= form.label :password %><br>
-        <%= form.text_field :password %>
-    </div>
-    <div>
-        <%= form.label :password_confirmation %><br>
-        <%= form.text_field :password_confirmation%>
-    </div>    
-  
-    <%= form.submit "Create" %>
-    
-<% end %>
