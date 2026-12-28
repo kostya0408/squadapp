@@ -12,6 +12,8 @@ Rails.application.routes.draw do
 
   get "call", to: "call#index", as: "call_index"
   get "call/new", to: "call#new", as: "call_create"
+  post "call/:call_id/attendances", to: "attendance#create", as: "call_attendances"
+  delete "call/:call_id/attendances/:id", to: "attendance#destroy", as: "call_attendance"
   get "call/:id", to: "call#show", as: "call_item"
   patch "call/:id", to: "call#update"
   

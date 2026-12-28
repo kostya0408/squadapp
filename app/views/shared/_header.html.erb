@@ -25,12 +25,12 @@
             <div class="flex items-center gap-2.5">
                 
                 <% if authenticated? && Current.user&.email_address.present? %>
-                    <span class="hidden sm:inline-flex items-center justify-center w-9 h-9 rounded-full btn-pill-solid text-xs sm:text-sm font-semibold uppercase select-none" title="<%= Current.user.email_address %>">
-                        <%= Current.user.email_address.mb_chars.first %>
-                    </span>
+                    <button onclick="location.href='<%= sign_in_path %>'" class="hidden sm:inline-flex items-center justify-center w-9 h-9 rounded-full btn-pill-solid text-xs sm:text-sm font-semibold uppercase" title="<%= Current.user.email_address %>">
+                        <%= Current.user.email_address.first %>
+                     </button>
                 <% else %>
                     <button onclick="location.href='<%= sign_in_path %>'" class="hidden sm:inline-flex btn-pill-solid px-5 py-2 text-xs sm:text-sm font-semibold">
-                        Увійти
+                         Увійти
                     </button>
                 <% end %>
                 <button id="mobileMenuBtn" onclick="toggleMobileMenu()" aria-label="Відкрити меню" class="lg:hidden p-2.5 rounded-full border border-[#111111] text-[#111111] hover:bg-[#111111] hover:text-white transition-colors">

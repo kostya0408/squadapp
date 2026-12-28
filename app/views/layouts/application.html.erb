@@ -40,13 +40,18 @@
   <%= render "shared/header" %>
 
   <main class="flex-grow pt-20 px-5">
+    <% if notice.present? || alert.present? %>
+      <div role="status" aria-live="polite" class="max-w-6xl mx-auto mt-4 rounded-xl border border-[#111111] bg-[#EFEFEF] px-4 py-3 text-sm">
+        <%= notice || alert %>
+      </div>
+    <% end %>
     <%= yield %>
   </main>
 
   <%= render "shared/footer" %>
 
   <%= render "shared/modals" %>
-<%= javascript_include_tag('script.js') %>
+  <%= javascript_importmap_tags %>
 </body>
 </html>
 

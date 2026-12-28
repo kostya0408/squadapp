@@ -47,6 +47,31 @@
       <%= f.submit "Update", class: "btn-pill-solid px-6 py-2 text-sm font-semibold" %>
     </div>
   <% end %>
+
+  <% attendances = @call.attendances.order(:created_at) %>
+  <section class="squad-card p-6 space-y-4">
+    <div class="flex items-center justify-between gap-4">
+      <h2 class="font-display font-extrabold text-lg">Записалися</h2>
+      <span class="rounded-full border border-[#111111] px-3 py-1 text-xs font-semibold"><%= attendances.size %></span>
+    </div>
+
+    <% if attendances.any? %>
+      <ul class="divide-y divide-[#D4D4D4]">
+        <% attendances.each do |attendance| %>
+          <li class="py-3 first:pt-0 last:pb-0 flex items-center justify-between gap-4">
+            <div class="min-w-0">
+              <div class="font-semibold"><%= attendance.name %></div>
+              <div class="text-sm text-[#555555]"><%= attendance.email %></div>
+            </div>
+            <%= button_to "Видалити", call_attendance_path(call_id: @call.id, id: attendance.id), method: :delete, form: { data: { turbo_confirm: "Видалити цей запис учасника?" } }, class: "btn-pill-outline px-4 py-1.5 text-xs font-semibold shrink-0" %>
+          </li>
+        <% end %>
+      </ul>
+    <% else %>
+      <p class="text-sm text-[#555555]">Поки ніхто не записався.</p>
+    <% end %>
+  </section>
+
   <%= button_to "Delete", call_item_path(@call.id), method: :delete, class: "btn-pill-outline px-5 py-2 text-sm font-semibold" %>
   <%= link_to "<", call_index_path, class: "btn-pill-outline inline-block px-4 py-1 text-sm font-bold" %>
 </div>

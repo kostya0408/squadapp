@@ -50,6 +50,8 @@ function toggleMobileMenu() {
     const elMinutes = document.getElementById('timer-minutes');
     const elSeconds = document.getElementById('timer-seconds');
 
+    if (!elDays || !elHours || !elMinutes || !elSeconds) return;
+
     function updateDisplay() {
         if (totalSeconds < 0) totalSeconds = 38 * 86400;
 
@@ -125,10 +127,22 @@ function filterGallery(category, clickedBtn) {
 }
 
 // 6. Модальне вікно реєстрації
-function openRegisterModal(eventName) {
+function openRegisterModal(eventOrName) {
     const modal = document.getElementById('registerModal');
     const title = document.getElementById('modalTitle');
-    title.textContent = eventName || 'Stack Squad Meetup #25';
+    const form = document.getElementById('registerForm');
+    const eventButton = eventOrName instanceof HTMLElement ? eventOrName : null;
+    const eventName = eventButton ? eventButton.dataset.eventName : eventOrName;
+    const registrationUrl = eventButton ? eventButton.dataset.registrationUrl : null;
+
+    title.textContent = eventName || 'Подія';
+    if (registrationUrl) {
+        form.action = registrationUrl;
+        form.dataset.registrationUrl = registrationUrl;
+    } else {
+        form.action = '#';
+        delete form.dataset.registrationUrl;
+    }
     modal.classList.remove('hidden');
     modal.classList.add('flex');
 }
@@ -140,6 +154,8 @@ function closeRegisterModal() {
 }
 
 function handleRegisterSubmit(e) {
+    if (e.currentTarget.dataset.registrationUrl) return;
+
     e.preventDefault();
     const name = document.getElementById('reg-name').value;
     const eventTitle = document.getElementById('modalTitle').textContent;
@@ -194,4 +210,20 @@ document.addEventListener('keydown', (e) => {
         closeRegisterModal();
         closeLightbox();
     }
+});
+
+Object.assign(window, {
+    navigateTo,
+    toggleMobileMenu,
+    filterEvents,
+    openA4FromCard,
+    closeA4,
+    filterGallery,
+    openRegisterModal,
+    closeRegisterModal,
+    handleRegisterSubmit,
+    openLightbox,
+    closeLightbox,
+    handleContactSubmit,
+    showToast
 });

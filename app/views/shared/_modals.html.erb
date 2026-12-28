@@ -1,7 +1,7 @@
 <!-- ==================== МОДАЛЬНЕ ВІКНО РЕЄСТРАЦІЇ ==================== -->
 <div id="registerModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#111111]/60 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="bg-[#EFEFEF] border border-[#111111] rounded-3xl max-w-md w-full p-7 sm:p-8 shadow-2xl relative animate-[fadeSlideIn_0.25s_ease_forwards]">
-        <button onclick="closeRegisterModal()" aria-label="Закрити вікно" class="absolute top-5 right-5 w-9 h-9 rounded-full border border-[#111111] flex items-center justify-center text-[#111111] hover:bg-[#111111] hover:text-white transition-colors">
+        <button type="button" onclick="closeRegisterModal()" aria-label="Закрити вікно" class="absolute top-5 right-5 w-9 h-9 rounded-full border border-[#111111] flex items-center justify-center text-[#111111] hover:bg-[#111111] hover:text-white transition-colors">
             ✕
         </button>
 
@@ -9,32 +9,31 @@
         Реєстрація учасника
       </span>
         <h3 id="modalTitle" class="mt-3 font-display font-extrabold text-2xl text-[#111111]">
-            Stack Squad Meetup #25
+            Подія
         </h3>
         <p class="mt-1.5 text-sm text-[#444444]">
-            Заповніть коротку форму — ми надішлемо підтвердження та запрошення у календар.
+            Вкажіть ім’я та email, щоб записатися на подію.
         </p>
 
-        <form onsubmit="handleRegisterSubmit(event)" class="mt-6 space-y-4">
+        <%= form_with scope: :attendance, url: "#", method: :post, local: true, authenticity_token: false, html: { id: "registerForm", onsubmit: "handleRegisterSubmit(event)" }, class: "mt-6 space-y-4" do |form| %>
+            <%= hidden_field_tag :authenticity_token, form_authenticity_token %>
             <div>
-                <label for="reg-name" class="block text-xs font-bold uppercase tracking-wider mb-1.5">Ім’я та прізвище *</label>
-                <input id="reg-name" type="text" required placeholder="Олена Коваль" class="w-full px-4 py-2.5 rounded-xl bg-white border border-[#111111] text-sm focus:outline-none focus:ring-2 focus:ring-[#111111]" />
+                <%= form.label :name, "Ім’я та прізвище *", class: "block text-xs font-bold uppercase tracking-wider mb-1.5" %>
+                <%= form.text_field :name, id: "reg-name", required: true, autocomplete: "name", placeholder: "Олена Коваль", class: "w-full px-4 py-2.5 rounded-xl bg-white border border-[#111111] text-sm focus:outline-none focus:ring-2 focus:ring-[#111111]" %>
             </div>
             <div>
-                <label for="reg-contact" class="block text-xs font-bold uppercase tracking-wider mb-1.5">Email або Telegram *</label>
-                <input id="reg-contact" type="text" required placeholder="olena@dev.ua або @olena_dev" class="w-full px-4 py-2.5 rounded-xl bg-white border border-[#111111] text-sm focus:outline-none focus:ring-2 focus:ring-[#111111]" />
+                <%= form.label :email, "Email *", class: "block text-xs font-bold uppercase tracking-wider mb-1.5" %>
+                <%= form.email_field :email, id: "reg-email", required: true, autocomplete: "email", placeholder: "olena@example.com", class: "w-full px-4 py-2.5 rounded-xl bg-white border border-[#111111] text-sm focus:outline-none focus:ring-2 focus:ring-[#111111]" %>
             </div>
 
 
             <div class="pt-2 flex gap-3">
-                <button type="submit" class="flex-1 btn-pill-solid py-3 text-sm font-semibold">
-                    Підтвердити запис
-                </button>
+                <%= form.submit "Підтвердити запис", class: "flex-1 btn-pill-solid py-3 text-sm font-semibold" %>
                 <button type="button" onclick="closeRegisterModal()" class="btn-pill-outline px-5 py-3 text-sm font-semibold">
                     Скасувати
                 </button>
             </div>
-        </form>
+        <% end %>
     </div>
 </div>
 

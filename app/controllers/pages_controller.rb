@@ -1,4 +1,6 @@
 class PagesController < ApplicationController
+  allow_unauthenticated_access only: :events
+
   def index
   end
 
@@ -11,6 +13,8 @@ class PagesController < ApplicationController
 
   def events
     @calls = Call.all
+    attendance_ids = Array(session[:attendance_ids]).filter_map(&:to_i)
+    @registered_attendances = Attendance.where(id: attendance_ids).index_by(&:call_id)
   end
 
   def gallery

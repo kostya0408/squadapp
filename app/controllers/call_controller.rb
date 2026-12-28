@@ -7,7 +7,7 @@ class CallController < ApplicationController
 
   def show
     @call = Call.find params[:id]
-    
+    @attendance = Attendance.new
   end
   def update
     @call = Call.find params[:id]

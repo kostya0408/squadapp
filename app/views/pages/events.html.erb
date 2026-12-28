@@ -51,7 +51,19 @@
                             </div>
                         </div>
                     </div>
-                    <div class="shrink-0">
+                    <div class="shrink-0 flex flex-col sm:flex-row gap-3">
+                        <% registration = @registered_attendances[c.id] %>
+                        <% if registration %>
+                            <%= button_to "Відписатися", call_attendance_path(call_id: c.id, id: registration.id), method: :delete, form: { class: "w-full sm:w-auto", data: { turbo_confirm: "Відписатися від цієї події?" } }, class: "w-full sm:w-auto btn-pill-outline px-8 py-3 text-sm font-semibold" %>
+                        <% else %>
+                            <button type="button"
+                                    onclick="openRegisterModal(this)"
+                                    data-event-name="<%= c.name %>"
+                                    data-registration-url="<%= call_attendances_path(call_id: c.id) %>"
+                                    class="w-full sm:w-auto btn-pill-solid px-8 py-3 text-sm font-semibold">
+                                Записатися
+                            </button>
+                        <% end %>
                         <button type="button" onclick="openA4FromCard(this)" class="w-full sm:w-auto btn-pill-outline px-8 py-3 text-sm font-semibold">
                             Підсумки
                         </button>
